@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
-import { AlertCircle, CheckCircle2, Clock, DollarSign, Truck } from 'lucide-react'
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
+import { AlertCircle, CheckCircle2, Clock, DollarSign, Truck, Lock } from 'lucide-react'
 
 interface CartItem {
   productId: string
@@ -39,6 +40,25 @@ export function CheckoutDrawer({
 
   return (
     <div className="space-y-4">
+      {/* Credit Limit Warning Alert */}
+      {exceedsCredit && (
+        <Alert variant="destructive" className="border-2 border-red-500 bg-red-50 animate-pulse">
+          <Lock className="h-5 w-5" />
+          <AlertTitle className="text-red-900 font-bold">
+            Credit Limit Exceeded
+          </AlertTitle>
+          <AlertDescription className="text-red-800 mt-2">
+            <p className="font-semibold mb-1">
+              Order Total: ₱{cartTotal.toLocaleString('en-PH', { minimumFractionDigits: 2 })}
+            </p>
+            <p className="text-sm">
+              Your available credit (₱{availableCredit.toLocaleString()}) is not sufficient for this order. 
+              Please reduce your order quantity or contact your account manager.
+            </p>
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* Cart Summary */}
       <div>
         <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-3">
@@ -177,10 +197,23 @@ export function CheckoutDrawer({
         size="lg"
         disabled={exceedsCredit}
         onClick={() => onSubmitOrder(paymentMethod, 'asap')}
-        className="w-full h-12 font-bold text-base bg-accent text-accent-foreground hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed"
+        className={`w-full h-12 font-bold text-base transition-all ${
+          exceedsCredit
+            ? 'bg-gray-400 text-gray-700 cursor-not-allowed opacity-50 border-2 border-red-400'
+            : 'bg-accent text-accent-foreground hover:bg-accent/90'
+        }`}
       >
-        <DollarSign className="mr-2 h-5 w-5" />
-        {exceedsCredit ? 'Credit Limit Exceeded' : 'Place Order'}
+        {exceedsCredit ? (
+          <>
+            <Lock className="mr-2 h-5 w-5" />
+            Order Blocked - Credit Exceeded
+          </>
+        ) : (
+          <>
+            <DollarSign className="mr-2 h-5 w-5" />
+            Place Order
+          </>
+        )}
       </Button>
     </div>
   )
