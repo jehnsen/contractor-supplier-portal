@@ -22,9 +22,28 @@ const USER_DATA = {
   outstandingBalance: 380000,
 }
 
-const RECENT_ORDERS = [
+const PROJECTS = [
+  {
+    id: 'project-001',
+    name: 'Manila Business Complex',
+    location: 'Manila, NCR',
+  },
+  {
+    id: 'project-002',
+    name: 'Cebu Industrial Park',
+    location: 'Cebu, Visayas',
+  },
+  {
+    id: 'project-003',
+    name: 'Davao Logistics Hub',
+    location: 'Davao, Mindanao',
+  },
+]
+
+const ALL_ORDERS = [
   {
     id: '1023',
+    projectId: 'project-001',
     status: 'Out for Delivery',
     items: 3,
     total: 45000,
@@ -32,6 +51,7 @@ const RECENT_ORDERS = [
   },
   {
     id: '1022',
+    projectId: 'project-001',
     status: 'Delivered',
     items: 5,
     total: 78500,
@@ -39,15 +59,39 @@ const RECENT_ORDERS = [
   },
   {
     id: '1021',
+    projectId: 'project-002',
     status: 'Pending Approval',
     items: 2,
     total: 12300,
     date: '2025-02-09',
   },
+  {
+    id: '1020',
+    projectId: 'project-002',
+    status: 'Delivered',
+    items: 8,
+    total: 156000,
+    date: '2025-02-08',
+  },
+  {
+    id: '1019',
+    projectId: 'project-003',
+    status: 'Out for Delivery',
+    items: 4,
+    total: 67500,
+    date: '2025-02-07',
+  },
 ]
 
+const RECENT_ORDERS = ALL_ORDERS.slice(0, 3);
+
 export default function DashboardPage() {
-  const [activeView, setActiveView] = useState('');
+  const [selectedProjectId, setSelectedProjectId] = useState(PROJECTS[0].id)
+
+  // Filter orders by selected project
+  const filteredOrders = ALL_ORDERS.filter(
+    (order) => order.projectId === selectedProjectId
+  ).slice(0, 3)
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -77,7 +121,11 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <DashboardHeader />
+      <DashboardHeader
+        projects={PROJECTS}
+        selectedProjectId={selectedProjectId}
+        onProjectChange={setSelectedProjectId}
+      />
 
       <main className="mx-auto max-w-2xl px-4 py-6 space-y-6">
         {/* Credit Widget */}
@@ -134,11 +182,16 @@ export default function DashboardPage() {
 
         {/* Recent Orders */}
         <div className="space-y-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-            Recent Orders
-          </h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+              Recent Orders
+            </h2>
+            {filteredOrders.length === 0 && (
+              <p className="text-xs text-muted-foreground italic">No orders yet</p>
+            )}
+          </div>
           <div className="space-y-2">
-            {RECENT_ORDERS.map((order) => {
+            {filteredOrders.map((order) => {
               const StatusIcon = getStatusIcon(order.status)
               return (
                 <Card
