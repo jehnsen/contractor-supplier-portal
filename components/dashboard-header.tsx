@@ -11,15 +11,15 @@ import {
 } from '@/components/ui/select'
 
 interface DashboardHeaderProps {
-  projects: Array<{ id: string; name: string; location: string }>
-  selectedProjectId: string
-  onProjectChange: (projectId: string) => void
+  projects?: Array<{ id: string; name: string; location: string }>
+  selectedProjectId?: string
+  onProjectChange?: (projectId: string) => void
 }
 
 export function DashboardHeader({
-  projects,
-  selectedProjectId,
-  onProjectChange,
+  projects = [],
+  selectedProjectId = '',
+  onProjectChange = () => {},
 }: DashboardHeaderProps) {
   const selectedProject = projects.find((p) => p.id === selectedProjectId)
 
@@ -41,30 +41,32 @@ export function DashboardHeader({
           </Button>
         </div>
 
-        {/* Project Site Selector */}
-        <div className="space-y-1">
-          <label className="text-xs font-semibold uppercase tracking-wider opacity-75">
-            Project Site
-          </label>
-          <Select value={selectedProjectId} onValueChange={onProjectChange}>
-            <SelectTrigger className="w-full h-10 bg-white/10 border-white/20 text-primary-foreground hover:bg-white/15">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" />
-                <SelectValue />
-              </div>
-            </SelectTrigger>
-            <SelectContent className="w-full">
-              {projects.map((project) => (
-                <SelectItem key={project.id} value={project.id}>
-                  <div className="flex flex-col">
-                    <span className="font-semibold">{project.name}</span>
-                    <span className="text-xs text-gray-600">{project.location}</span>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        {/* Project Site Selector - Only show if projects provided */}
+        {projects && projects.length > 0 && (
+          <div className="space-y-1">
+            <label className="text-xs font-semibold uppercase tracking-wider opacity-75">
+              Project Site
+            </label>
+            <Select value={selectedProjectId} onValueChange={onProjectChange}>
+              <SelectTrigger className="w-full h-10 bg-white/10 border-white/20 text-primary-foreground hover:bg-white/15">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4" />
+                  <SelectValue />
+                </div>
+              </SelectTrigger>
+              <SelectContent className="w-full">
+                {projects.map((project) => (
+                  <SelectItem key={project.id} value={project.id}>
+                    <div className="flex flex-col">
+                      <span className="font-semibold">{project.name}</span>
+                      <span className="text-xs text-gray-600">{project.location}</span>
+                    </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
     </header>
   )
