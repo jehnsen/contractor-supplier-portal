@@ -47,32 +47,32 @@ export function ProductListItem({
           <p className="text-xs text-muted-foreground">SKU: {sku}</p>
         </div>
 
-        {/* Unit Toggle and Price */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex gap-2">
+        {/* Unit Toggle - Prominent Selection Cards */}
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Select Unit
+          </p>
+          <div className="grid grid-cols-2 gap-2">
             {units.map((unit) => (
-              <Button
+              <button
                 key={unit.name}
-                variant={selectedUnit.name === unit.name ? 'default' : 'outline'}
-                size="sm"
                 onClick={() => setSelectedUnit(unit)}
-                className={
+                className={`px-3 py-3 rounded-lg border-2 transition-all cursor-pointer ${
                   selectedUnit.name === unit.name
-                    ? 'bg-accent text-accent-foreground border-0 h-8'
-                    : 'h-8 border-primary/20 text-xs'
-                }
+                    ? 'border-accent bg-accent/15 shadow-md'
+                    : 'border-border bg-card hover:border-primary/40 hover:bg-primary/5'
+                }`}
               >
-                {unit.name}
-              </Button>
+                <div className="text-left space-y-1">
+                  <p className={`font-bold text-lg ${selectedUnit.name === unit.name ? 'text-accent' : 'text-primary'}`}>
+                    ₱{unit.price.toFixed(0)}
+                  </p>
+                  <p className="text-xs font-semibold text-muted-foreground">
+                    per {unit.name}
+                  </p>
+                </div>
+              </button>
             ))}
-          </div>
-          <div className="text-right">
-            <p className="font-bold text-base">
-              ₱{selectedUnit.price.toFixed(2)}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              per {selectedUnit.name}
-            </p>
           </div>
         </div>
 
