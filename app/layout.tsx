@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { BottomNav } from '@/components/bottom-nav'
+import { ConditionalBottomNav } from '@/components/conditional-bottom-nav'
 
 import './globals.css'
 
@@ -33,7 +33,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="font-sans antialiased pb-20">
         {children}
-        <BottomNav />
+        <ConditionalBottomNav />
       </body>
     </html>
   )
